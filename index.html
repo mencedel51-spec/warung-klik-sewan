@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Klik Sewan — Promo Makanan ShopeeFood</title>
+<meta name="description" content="Pilihan menu dan promo ShopeeFood hari ini dari Warung Klik Sewan, Kampung Sewan, Neglasari, Tangerang. Klik untuk lihat promo dan pesan.">
+<meta property="og:title" content="Warung Klik Sewan — Promo Makanan ShopeeFood">
+<meta property="og:description" content="Lagi lapar? Lihat pilihan menu dan promo ShopeeFood hari ini, lalu pesan langsung.">
+<meta property="og:type" content="website">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff7f0;color:#2b2118;line-height:1.5}
+  header{background:linear-gradient(135deg,#ee4d2d,#ff7a45);color:#fff;padding:28px 18px 22px;text-align:center}
+  header h1{font-size:1.9rem;line-height:1.2}
+  header p{margin-top:6px;opacity:.95}
+  .lokasi{font-size:.9rem;margin-top:4px;opacity:.9}
+  .banner{max-width:960px;margin:18px auto 0;padding:0 14px}
+  .banner-box{background:#fff;border:2px solid #ffd9c7;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(238,77,45,.12)}
+  .banner-box h2{color:#ee4d2d;font-size:1.25rem}
+  .banner-box p{margin:6px 0 14px;color:#5b4a3a}
+  .btn{display:inline-block;background:#ee4d2d;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:1rem}
+  .btn:active{background:#d13d20}
+  .controls{max-width:960px;margin:20px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .controls input[type=search]{flex:1 1 200px;padding:12px 14px;border:1px solid #e5d5c5;border-radius:999px;font-size:1rem;background:#fff}
+  .chip{border:1px solid #ee4d2d;background:#fff;color:#ee4d2d;padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:.92rem}
+  .chip.aktif{background:#ee4d2d;color:#fff}
+  main{max-width:960px;margin:0 auto;padding:18px 14px 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .kartu{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;flex-direction:column}
+  .gambar{height:130px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.6rem;font-weight:800;position:relative}
+  .gambar span.label{position:absolute;left:10px;bottom:8px;font-size:.68rem;font-weight:600;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}
+  .isi{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .isi h3{font-size:1.05rem}
+  .isi p{color:#5b4a3a;font-size:.92rem;flex:1}
+  .kategori{font-size:.75rem;font-weight:700;color:#ee4d2d;text-transform:uppercase;letter-spacing:.04em}
+  .isi .btn{text-align:center;margin-top:8px}
+  .kosong{text-align:center;color:#5b4a3a;padding:30px 10px;display:none}
+  section.cara{max-width:960px;margin:10px auto;padding:0 14px}
+  .cara-box{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+  .cara-box h2{color:#ee4d2d;margin-bottom:8px}
+  .cara-box ol{margin-left:20px}
+  footer{text-align:center;color:#8a7663;font-size:.88rem;padding:24px 14px 34px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Warung Klik Sewan</h1>
+  <p>Lagi lapar tapi bingung mau makan apa? Lihat pilihan menu dan promo ShopeeFood hari ini.</p>
+  <p class="lokasi">Kampung Sewan, Neglasari, Tangerang</p>
+</header>
+
+<div class="banner">
+  <div class="banner-box">
+    <h2>ShopeeFood Deals Hari Ini</h2>
+    <p>Voucher dan promo makanan bisa berubah setiap hari. Harga dan promo mengikuti ShopeeFood.</p>
+    <a class="btn" href="https://spf.shopee.co.id/6VQTMLhdjD">Lihat Promo ShopeeFood</a>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="search" id="cari" placeholder="Cari menu, misalnya ayam atau bakso" aria-label="Cari menu">
+  <button class="chip aktif" data-filter="semua">Semua</button>
+  <button class="chip" data-filter="ayam">Ayam</button>
+  <button class="chip" data-filter="mie-bakso">Mie &amp; Bakso</button>
+  <button class="chip" data-filter="nasi">Nasi</button>
+  <button class="chip" data-filter="camilan-minuman">Camilan &amp; Minuman</button>
+  <button class="chip" data-filter="paket">Paket Hemat</button>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="kosong" id="kosong">Menu tidak ditemukan. Coba kata lain, atau lihat semua promo di ShopeeFood Deals.</p>
+</main>
+
+<section class="cara">
+  <div class="cara-box">
+    <h2>Cara Pesan</h2>
+    <ol>
+      <li>Pilih menu yang kamu mau di katalog ini.</li>
+      <li>Klik tombol <strong>Pesan via ShopeeFood</strong>.</li>
+      <li>Kamu langsung masuk ke ShopeeFood Deals untuk memilih promo dan resto yang tersedia.</li>
+      <li>Selesaikan pesanan dan pembayaran di aplikasi Shopee.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  Warung Klik Sewan — Kampung Sewan, Neglasari, Tangerang.<br>
+  Gambar menu adalah ilustrasi. Harga, promo, dan ketersediaan mengikuti ShopeeFood.
+</footer>
+
+<script>
+var LINK = "https://spf.shopee.co.id/6VQTMLhdjD";
+var MENU = [
+  {nama:"Ayam Geprek Sambal Bawang", kategori:"ayam", label:"Ayam", warna:"#e25822", huruf:"AG", deskripsi:"Ayam crispy digeprek sambal bawang pedas, cocok buat yang suka pedas nampol."},
+  {nama:"Mie Ayam Bakso", kategori:"mie-bakso", label:"Mie & Bakso", warna:"#d99000", huruf:"MA", deskripsi:"Mie ayam gurih lengkap dengan bakso, pilihan aman buat makan siang."},
+  {nama:"Sate Ayam Bumbu Kacang", kategori:"nasi", label:"Nasi", warna:"#a0522d", huruf:"SA", deskripsi:"Sate ayam empuk dengan bumbu kacang kental dan lontong atau nasi."},
+  {nama:"Gorengan Campur", kategori:"camilan-minuman", label:"Camilan & Minuman", warna:"#c47b12", huruf:"GC", deskripsi:"Bakwan, tahu isi, tempe, dan pisang goreng buat teman santai sore."},
+  {nama:"Ayam Crispy + Nasi", kategori:"ayam", label:"Ayam", warna:"#ee4d2d", huruf:"AC", deskripsi:"Ayam crispy renyah dengan nasi hangat, favorit anak dan keluarga."},
+  {nama:"Bakso Sapi Kuah Kaldu", kategori:"mie-bakso", label:"Mie & Bakso", warna:"#8b4513", huruf:"BS", deskripsi:"Bakso sapi kenyal dengan kuah kaldu gurih, bisa tambah mie dan tetelan."},
+  {nama:"Nasi + Lauk Rumahan", kategori:"nasi", label:"Nasi", warna:"#2e8b57", huruf:"NR", deskripsi:"Nasi dengan lauk rumahan berganti tiap hari, rasa seperti masakan ibu."},
+  {nama:"Es Teh & Es Kopi Susu", kategori:"camilan-minuman", label:"Camilan & Minuman", warna:"#6f4e37", huruf:"ET", deskripsi:"Minuman segar pelepas dahaga, dari es teh manis sampai kopi susu kekinian."},
+  {nama:"Paket Hemat Berdua", kategori:"paket", label:"Paket Hemat", warna:"#c2185b", huruf:"PH", deskripsi:"Paket makanan dan minuman untuk berdua, lebih hemat buat makan bareng."}
+];
+var grid = document.getElementById("grid");
+var kosong = document.getElementById("kosong");
+var filterAktif = "semua";
+function render(){
+  var kata = document.getElementById("cari").value.toLowerCase().trim();
+  var tampil = 0;
+  grid.innerHTML = "";
+  MENU.forEach(function(m){
+    var cocokFilter = filterAktif === "semua" || m.kategori === filterAktif;
+    var cocokKata = !kata || (m.nama + " " + m.deskripsi + " " + m.label).toLowerCase().indexOf(kata) !== -1;
+    if(!cocokFilter || !cocokKata) return;
+    tampil++;
+    var kartu = document.createElement("article");
+    kartu.className = "kartu";
+    kartu.innerHTML =
+      '<div class="gambar" style="background:linear-gradient(135deg,' + m.warna + ',#ffb199)">' + m.huruf +
+      '<span class="label">Gambar ilustrasi</span></div>' +
+      '<div class="isi"><span class="kategori">' + m.label + '</span><h3>' + m.nama + '</h3><p>' + m.deskripsi + '</p>' +
+      '<a class="btn" href="' + LINK + '">Pesan via ShopeeFood</a></div>';
+    grid.appendChild(kartu);
+  });
+  kosong.style.display = tampil === 0 ? "block" : "none";
+}
+document.getElementById("cari").addEventListener("input", render);
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("aktif"); });
+    chip.classList.add("aktif");
+    filterAktif = chip.getAttribute("data-filter");
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
