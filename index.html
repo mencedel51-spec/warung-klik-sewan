@@ -16,7 +16,9 @@
   header p{margin-top:6px;opacity:.95}
   .lokasi{font-size:.9rem;margin-top:4px;opacity:.9}
   .banner{max-width:960px;margin:18px auto 0;padding:0 14px}
-  .banner-box{background:#fff;border:2px solid #ffd9c7;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(238,77,45,.12)}
+  .banner-box{background:#fff;border:2px solid #ffd9c7;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(238,77,45,.12);overflow:hidden}
+  .banner-img{width:calc(100% + 36px);margin:-18px -18px 14px;height:230px;object-fit:cover;display:block}
+  @media(max-width:560px){.banner-img{height:170px}}
   .banner-box h2{color:#ee4d2d;font-size:1.25rem}
   .banner-box p{margin:6px 0 14px;color:#5b4a3a}
   .btn{display:inline-block;background:#ee4d2d;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:1rem}
@@ -28,7 +30,8 @@
   main{max-width:960px;margin:0 auto;padding:18px 14px 8px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
   .kartu{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;flex-direction:column}
-  .gambar{height:130px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.6rem;font-weight:800;position:relative}
+  .gambar{height:180px;position:relative;background:#ffe3d3}
+  .gambar img{width:100%;height:100%;object-fit:cover;display:block}
   .gambar span.label{position:absolute;left:10px;bottom:8px;font-size:.68rem;font-weight:600;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}
   .isi{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
   .isi h3{font-size:1.05rem}
@@ -52,6 +55,7 @@
 
 <div class="banner">
   <div class="banner-box">
+    <img class="banner-img" src="assets/banner.svg" alt="Ilustrasi hidangan Indonesia: ayam geprek, mie ayam bakso, sate, gorengan, es teh dan kopi susu">
     <h2>ShopeeFood Deals Hari Ini</h2>
     <p>Voucher dan promo makanan bisa berubah setiap hari. Harga dan promo mengikuti ShopeeFood.</p>
     <a class="btn" href="https://spf.shopee.co.id/6VQTMLhdjD">Lihat Promo ShopeeFood</a>
@@ -93,15 +97,15 @@
 <script>
 var LINK = "https://spf.shopee.co.id/6VQTMLhdjD";
 var MENU = [
-  {nama:"Ayam Geprek Sambal Bawang", kategori:"ayam", label:"Ayam", warna:"#e25822", huruf:"AG", deskripsi:"Ayam crispy digeprek sambal bawang pedas, cocok buat yang suka pedas nampol."},
-  {nama:"Mie Ayam Bakso", kategori:"mie-bakso", label:"Mie & Bakso", warna:"#d99000", huruf:"MA", deskripsi:"Mie ayam gurih lengkap dengan bakso, pilihan aman buat makan siang."},
-  {nama:"Sate Ayam Bumbu Kacang", kategori:"nasi", label:"Nasi", warna:"#a0522d", huruf:"SA", deskripsi:"Sate ayam empuk dengan bumbu kacang kental dan lontong atau nasi."},
-  {nama:"Gorengan Campur", kategori:"camilan-minuman", label:"Camilan & Minuman", warna:"#c47b12", huruf:"GC", deskripsi:"Bakwan, tahu isi, tempe, dan pisang goreng buat teman santai sore."},
-  {nama:"Ayam Crispy + Nasi", kategori:"ayam", label:"Ayam", warna:"#ee4d2d", huruf:"AC", deskripsi:"Ayam crispy renyah dengan nasi hangat, favorit anak dan keluarga."},
-  {nama:"Bakso Sapi Kuah Kaldu", kategori:"mie-bakso", label:"Mie & Bakso", warna:"#8b4513", huruf:"BS", deskripsi:"Bakso sapi kenyal dengan kuah kaldu gurih, bisa tambah mie dan tetelan."},
-  {nama:"Nasi + Lauk Rumahan", kategori:"nasi", label:"Nasi", warna:"#2e8b57", huruf:"NR", deskripsi:"Nasi dengan lauk rumahan berganti tiap hari, rasa seperti masakan ibu."},
-  {nama:"Es Teh & Es Kopi Susu", kategori:"camilan-minuman", label:"Camilan & Minuman", warna:"#6f4e37", huruf:"ET", deskripsi:"Minuman segar pelepas dahaga, dari es teh manis sampai kopi susu kekinian."},
-  {nama:"Paket Hemat Berdua", kategori:"paket", label:"Paket Hemat", warna:"#c2185b", huruf:"PH", deskripsi:"Paket makanan dan minuman untuk berdua, lebih hemat buat makan bareng."}
+  {nama:"Ayam Geprek Sambal Bawang", kategori:"ayam", label:"Ayam", img:"assets/ayam-geprek.svg", alt:"Ilustrasi ayam geprek sambal bawang dengan nasi dan lalapan", deskripsi:"Ayam crispy digeprek sambal bawang pedas, cocok buat yang suka pedas nampol."},
+  {nama:"Mie Ayam Bakso", kategori:"mie-bakso", label:"Mie & Bakso", img:"assets/mie-ayam-bakso.svg", alt:"Ilustrasi semangkuk mie ayam bakso", deskripsi:"Mie ayam gurih lengkap dengan bakso, pilihan aman buat makan siang."},
+  {nama:"Sate Ayam Bumbu Kacang", kategori:"nasi", label:"Nasi", img:"assets/sate-ayam.svg", alt:"Ilustrasi sate ayam bumbu kacang", deskripsi:"Sate ayam empuk dengan bumbu kacang kental dan lontong atau nasi."},
+  {nama:"Gorengan Campur", kategori:"camilan-minuman", label:"Camilan & Minuman", img:"assets/gorengan.svg", alt:"Ilustrasi gorengan campur", deskripsi:"Bakwan, tahu isi, tempe, dan pisang goreng buat teman santai sore."},
+  {nama:"Ayam Crispy + Nasi", kategori:"ayam", label:"Ayam", img:"assets/ayam-crispy-nasi.svg", alt:"Ilustrasi ayam crispy dengan nasi dan lalapan", deskripsi:"Ayam crispy renyah dengan nasi hangat, favorit anak dan keluarga."},
+  {nama:"Bakso Sapi Kuah Kaldu", kategori:"mie-bakso", label:"Mie & Bakso", img:"assets/bakso-sapi.svg", alt:"Ilustrasi semangkuk bakso sapi kuah kaldu", deskripsi:"Bakso sapi kenyal dengan kuah kaldu gurih, bisa tambah mie dan tetelan."},
+  {nama:"Nasi + Lauk Rumahan", kategori:"nasi", label:"Nasi", img:"assets/nasi-lauk-rumahan.svg", alt:"Ilustrasi nasi dengan lauk rumahan dan sambal", deskripsi:"Nasi dengan lauk rumahan berganti tiap hari, rasa seperti masakan ibu."},
+  {nama:"Es Teh & Es Kopi Susu", kategori:"camilan-minuman", label:"Camilan & Minuman", img:"assets/es-teh-kopi-susu.svg", alt:"Ilustrasi es teh dan es kopi susu", deskripsi:"Minuman segar pelepas dahaga, dari es teh manis sampai kopi susu kekinian."},
+  {nama:"Paket Hemat Berdua", kategori:"paket", label:"Paket Hemat", img:"assets/paket-hemat-berdua.svg", alt:"Ilustrasi paket makanan dan minuman untuk berdua", deskripsi:"Paket makanan dan minuman untuk berdua, lebih hemat buat makan bareng."}
 ];
 var grid = document.getElementById("grid");
 var kosong = document.getElementById("kosong");
@@ -118,7 +122,7 @@ function render(){
     var kartu = document.createElement("article");
     kartu.className = "kartu";
     kartu.innerHTML =
-      '<div class="gambar" style="background:linear-gradient(135deg,' + m.warna + ',#ffb199)">' + m.huruf +
+      '<div class="gambar"><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy">' +
       '<span class="label">Gambar ilustrasi</span></div>' +
       '<div class="isi"><span class="kategori">' + m.label + '</span><h3>' + m.nama + '</h3><p>' + m.deskripsi + '</p>' +
       '<a class="btn" href="' + LINK + '">Pesan via ShopeeFood</a></div>';
